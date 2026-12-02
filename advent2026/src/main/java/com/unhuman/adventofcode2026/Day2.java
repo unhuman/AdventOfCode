@@ -13,7 +13,7 @@ public class Day2 extends InputParser {
     private static final String REGEX_2 = null;
 
     private static final String RAINBOW = "roygbv";
-    private static final String RAINBO_DISTANCERW = RAINBOW + RAINBOW;
+    private static final String RAINBOW_DISTANCER = RAINBOW + RAINBOW;
 
 
     public Day2() {
@@ -27,17 +27,15 @@ public class Day2 extends InputParser {
     @Override
     public Object processInput1(ConfigGroup configGroup, ConfigGroup configGroup1) {
         final Map<Character, Map<Character, Integer>> rainbow = new HashMap<>();
-
         for (char c: RAINBOW.toCharArray()) {
-            int from = RAINBO_DISTANCERW.indexOf(c);
+            int from = RAINBOW_DISTANCER.indexOf(c);
             rainbow.put(c, new HashMap<>());
 
             for (char c2: RAINBOW.toCharArray()) {
-                int to = RAINBO_DISTANCERW.indexOf(from, c2);
+                int to = RAINBOW_DISTANCER.indexOf(c2, from + 1);
                 rainbow.get(c).put(c2, to - from);
             }
         }
-
 
         // easier to assume there's only one group
         GroupItem group0 = configGroup.getFirst();
@@ -46,24 +44,60 @@ public class Day2 extends InputParser {
         ItemLine line = group0.getFirst();
         for (int itemNum = 0; itemNum < line.size(); itemNum++) {
             Character toChar = line.getChar(itemNum);
+            distance += rainbow.get(fromChar).get(toChar);
+            fromChar = toChar;
         }
 
-        // Here's code for a 2nd group, if needed
-//        GroupItem group1 = configGroup1.getFirst;
-//        for (ItemLine line : group1) {
-//            for (int itemNum = 0; itemNum < line.size(); itemNum++) {
-////                char value = line.getChar(itemNum);
-////                String value = line.getString(itemNum);
-////                Long value = line.getLong(itemNum);
-//            }
-//        }
-
-
-        return 1;
+        return distance;
     }
 
     @Override
     public Object processInput2(ConfigGroup configGroup, ConfigGroup configGroup1) {
-        return 2L;
+        final Map<Character, Map<Character, Integer>> rainbow = new HashMap<>();
+        for (char c: RAINBOW.toCharArray()) {
+            int from = RAINBOW_DISTANCER.indexOf(c);
+            rainbow.put(c, new HashMap<>());
+
+            for (char c2: RAINBOW.toCharArray()) {
+                int to = RAINBOW_DISTANCER.indexOf(c2, from + 1);
+                rainbow.get(c).put(c2, to - from);
+            }
+        }
+
+        final Map<Character, Long> counts = new HashMap<>();
+
+        // easier to assume there's only one group
+        GroupItem group0 = configGroup.getFirst();
+        Long distance = 0L;
+        Character fromChar = 'r';
+        ItemLine line = group0.getFirst();
+        for (int itemNum = 0; itemNum < line.size(); itemNum++) {
+            Character countChar = line.getChar(itemNum);
+            if (!counts.containsKey(countChar)) {
+                counts.put(countChar, 0L);
+            }
+            counts.put(countChar, counts.get(countChar) + 1);
+        }
+
+        int charIndex = 0;
+        Character startChar = RAINBOW.charAt(charIndex);
+        Character destChar = RAINBOW.charAt(0);
+        do {
+            Long currentCounts = counts.get(destChar);
+            charIndex = (charIndex + RAINBOW.length()) % RAINBOW.length();
+            // skip something not found
+            if ((currentCounts == null)) {
+                // duplicate :(
+                destChar = RAINBOW.charAt((--charIndex + RAINBOW.length()) % RAINBOW.length());
+                continue;
+            }
+            distance += rainbow.get(startChar).get(destChar)
+                    + (currentCounts - 1) * rainbow.size();
+            startChar = destChar;
+            // duplicate :(
+            destChar = RAINBOW.charAt((--charIndex + RAINBOW.length()) % RAINBOW.length());
+        } while (charIndex != 0);
+
+        return distance;
     }
 }

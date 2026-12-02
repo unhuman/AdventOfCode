@@ -16,17 +16,56 @@ public class Day2Test {
 
     @Test
     public void test1() {
-        String data = DATA;
-        InputParser day = getDay(data);
-        ConfigGroup[] groups = day.parseFiles();
-        Assertions.assertEquals(0L, day.processInput1(groups[0], groups[1]));
+        {
+            String data = "obbvb\n";
+            InputParser day = getDay(data);
+            ConfigGroup[] groups = day.parseFiles();
+            Assertions.assertEquals(16L, day.processInput1(groups[0], groups[1]));
+        }
+        {
+            String data = "roygbv\n";
+            InputParser day = getDay(data);
+            ConfigGroup[] groups = day.parseFiles();
+            Assertions.assertEquals(11L, day.processInput1(groups[0], groups[1]));
+        }
+        {
+            String data = "vbgyor\n";
+            InputParser day = getDay(data);
+            ConfigGroup[] groups = day.parseFiles();
+            Assertions.assertEquals(30L, day.processInput1(groups[0], groups[1]));
+        }
+        {
+            String data = "vvvvvv\n";
+            InputParser day = getDay(data);
+            ConfigGroup[] groups = day.parseFiles();
+            Assertions.assertEquals(35L, day.processInput1(groups[0], groups[1]));
+        }
     }
 
     @Test
     public void test2() {
-        String data = DATA;
-        InputParser day = getDay(data);
-        ConfigGroup[] groups = day.parseFiles();
-        Assertions.assertEquals(0L, day.processInput2(groups[0], groups[1]));
+        {
+            String data = "rybryb\n";
+            InputParser day = getDay(data);
+            ConfigGroup[] groups = day.parseFiles();
+            Assertions.assertEquals(32L, day.processInput2(groups[0], groups[1]));
+        }        {
+            String data = "vrvbvg\n";
+            InputParser day = getDay(data);
+            ConfigGroup[] groups = day.parseFiles();
+            Assertions.assertEquals(33L, day.processInput2(groups[0], groups[1]));
+        }
+        {
+            String data = "groovyyoyo\n";
+            InputParser day = getDay(data);
+            ConfigGroup[] groups = day.parseFiles();
+            Assertions.assertEquals(55L, day.processInput2(groups[0], groups[1]));
+        }
+        {
+            String data = "roygbvroygbvroygbv\n";
+            InputParser day = getDay(data);
+            ConfigGroup[] groups = day.parseFiles();
+            Assertions.assertEquals(103L, day.processInput2(groups[0], groups[1]));
+        }
     }
 }
