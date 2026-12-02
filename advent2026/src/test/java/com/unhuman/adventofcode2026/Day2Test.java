@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 
 public class Day2Test {
     // data must be at least 2 lines - add \n for single line data
-    private static final String DATA = "" +
+    private static final String DATA = "obbvb" +
             "\n";
 
     static InputParser getDay(String data) {
