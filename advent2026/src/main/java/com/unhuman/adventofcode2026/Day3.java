@@ -22,7 +22,6 @@ public class Day3 extends InputParser {
 
     @Override
     public Object processInput1(ConfigGroup configGroup, ConfigGroup configGroup1) {
-        // easier to assume there's only one group
         Matrix matrix = new Matrix(configGroup, Matrix.DataType.CHARACTER);
 
         int width = matrix.getWidth();
@@ -47,6 +46,30 @@ public class Day3 extends InputParser {
 
     @Override
     public Object processInput2(ConfigGroup configGroup, ConfigGroup configGroup1) {
-        return 2L;
+        Matrix matrix = new Matrix(configGroup, Matrix.DataType.CHARACTER);
+
+        int width = matrix.getWidth();
+        int height = matrix.getHeight();
+        Set<Point> points = new HashSet<>(matrix.getCharacterLocations('#'));
+
+        Long count = 0L;
+        for (Point point : points) {
+            int x = (int) point.getX();
+            int y = (int) point.getY();
+            for (int x1 = x + 1; x1 < width; x1++) {
+                int horiz = x1 - x;
+                for (int y1 = y; y1 < height; y1++) {
+                    int vert = y1 - y;
+                    if (points.contains(new Point(x, y))
+                            && points.contains(new Point(x1, y1))
+                            && points.contains(new Point(x1 - vert, y1 + horiz))
+                            && points.contains(new Point(x - vert, y + horiz))) {
+                        ++count;
+                    }
+                }
+            }
+        }
+
+        return count;
     }
 }

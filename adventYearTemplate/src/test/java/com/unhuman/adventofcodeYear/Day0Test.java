@@ -17,17 +17,21 @@ public class Day0Test {
 
     @Test
     public void test1() {
-        String data = DATA;
-        InputParser day = getDay(data);
-        ConfigGroup[] groups = day.parseFiles();
-        Assertions.assertEquals(0L, day.processInput1(groups[0], groups[1]));
+        {
+            String data = DATA;
+            InputParser day = getDay(data);
+            ConfigGroup[] groups = day.parseFiles();
+            Assertions.assertEquals(0L, day.processInput1(groups[0], groups[1]));
+        }
     }
 
     @Test
     public void test2() {
-        String data = DATA;
-        InputParser day = getDay(data);
-        ConfigGroup[] groups = day.parseFiles();
-        Assertions.assertEquals(0L, day.processInput2(groups[0], groups[1]));
+        {
+            String data = DATA;
+            InputParser day = getDay(data);
+            ConfigGroup[] groups = day.parseFiles();
+            Assertions.assertEquals(0L, day.processInput2(groups[0], groups[1]));
+        }
     }
 }
