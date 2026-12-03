@@ -2,11 +2,14 @@ package com.unhuman.adventofcode2026;
 
 import com.unhuman.adventofcode.aoc_framework.InputParser;
 import com.unhuman.adventofcode.aoc_framework.representation.ConfigGroup;
-import com.unhuman.adventofcode.aoc_framework.representation.GroupItem;
-import com.unhuman.adventofcode.aoc_framework.representation.ItemLine;
+import com.unhuman.adventofcode.aoc_framework.utility.Matrix;
+
+import java.awt.Point;
+import java.util.HashSet;
+import java.util.Set;
 
 public class Day3 extends InputParser {
-    private static final String REGEX_1 = "";
+    private static final String REGEX_1 = "(.)";
     private static final String REGEX_2 = null;
 
     public Day3() {
@@ -20,27 +23,26 @@ public class Day3 extends InputParser {
     @Override
     public Object processInput1(ConfigGroup configGroup, ConfigGroup configGroup1) {
         // easier to assume there's only one group
-        GroupItem group0 = configGroup.getFirst();
-        for (ItemLine line : group0) {
-            for (int itemNum = 0; itemNum < line.size(); itemNum++) {
-//                char value = line.getChar(itemNum);
-//                String value = line.getString(itemNum);
-//                Long value = line.getLong(itemNum);
+        Matrix matrix = new Matrix(configGroup, Matrix.DataType.CHARACTER);
+
+        int width = matrix.getWidth();
+        int height = matrix.getHeight();
+        Set<Point> points = new HashSet<>(matrix.getCharacterLocations('#'));
+
+        Long count = 0L;
+        for (Point point : points) {
+            int x = (int) point.getX();
+            int y = (int) point.getY();
+            for (int x1 = x + 1; x1 < width; x1++) {
+                if (points.contains(new Point(x1, y))
+                        && points.contains(new Point(x, y + x1 - x))
+                        && points.contains(new Point(x1, y + x1 - x))) {
+                    ++count;
+                }
             }
         }
 
-        // Here's code for a 2nd group, if needed
-//        GroupItem group1 = configGroup1.getFirst;
-//        for (ItemLine line : group1) {
-//            for (int itemNum = 0; itemNum < line.size(); itemNum++) {
-////                char value = line.getChar(itemNum);
-////                String value = line.getString(itemNum);
-////                Long value = line.getLong(itemNum);
-//            }
-//        }
-
-
-        return 1;
+        return count;
     }
 
     @Override
