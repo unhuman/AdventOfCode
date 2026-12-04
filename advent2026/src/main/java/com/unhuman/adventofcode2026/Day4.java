@@ -29,8 +29,7 @@ public class Day4 extends InputParser {
         // easier to assume there's only one group
         GroupItem group0 = configGroup.getFirst();
         for (ItemLine line : group0) {
-            instructions += determineShortestInstructions(
-                    Pattern.compile(line.toString().replace('?', '.')));
+            instructions += determineShortestInstructions(line.toString().replace('?', '.'));
         }
 
         // Here's code for a 2nd group, if needed
@@ -47,12 +46,14 @@ public class Day4 extends InputParser {
         return instructions;
     }
 
-    private int determineShortestInstructions(Pattern line, List<String> currentTests) {
+    private int determineShortestInstructions(String line, List<String> currentTests) {
         int textLength = line.toString().length();
         int currentLengths = currentTests.getFirst().length();
         System.out.println("Processing array length of " + currentTests.size()
                 + " string size " + currentLengths + " compared to " + textLength);
         List<String> nextTests = new ArrayList<>();
+
+        // TODO - we know that the
 
         // be ready to match up part of our string
         String lineValue = line.toString();
@@ -105,7 +106,7 @@ public class Day4 extends InputParser {
     }
 
 
-    private int determineShortestInstructions(Pattern line) {
+    private int determineShortestInstructions(String line) {
         return determineShortestInstructions(line, Collections.singletonList(""));
     }
 
@@ -118,8 +119,7 @@ public class Day4 extends InputParser {
         for (ItemLine line : group0) {
             bigLine += line.toString();
         }
-        instructions += determineShortestInstructions(
-                Pattern.compile(bigLine.toString().replace('?', '.')));
+        instructions += determineShortestInstructions(bigLine.toString().replace('?', '.'));
 
         return instructions;
         }
