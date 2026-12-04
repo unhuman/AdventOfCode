@@ -52,6 +52,7 @@ public class Day4 extends InputParser {
 
 
         // be ready to match up part of our string
+        String lineValue = line.toString();
         String lineRepresentatation = line.toString().substring(0, currentTest.length() + 1);
         Pattern partTester = Pattern.compile(lineRepresentatation);
 
@@ -59,16 +60,24 @@ public class Day4 extends InputParser {
             String newTest = currentTest + character;
             String checkerString = "";
 
+            // only process valid candidates
+            if (!canMatch(lineValue, newTest)) {
+                continue;
+            }
+
             // Build up checkerstring to validate against the size of the target
+            boolean matched = true;
             do {
                 checkerString += newTest;
+                if (!canMatch(lineValue, checkerString)) {
+                    matched = false;
+                    break;
+                }
             } while (checkerString.length() < textLength);
-            // truncate it to the length of the target
-            checkerString = checkerString.substring(0, textLength);
-            // check for match
-            if (line.matcher(checkerString).matches()) {
+            if (matched) {
                 return newTest.length();
             }
+
             // otherwise, we need to continue to build on this test.
             if (newTest.length() < textLength) {
                 // ensure that the line can start with this - otherwise skip it
@@ -87,6 +96,16 @@ public class Day4 extends InputParser {
         }
         return bestLen;
     }
+
+    private boolean canMatch(String item, String check) {
+        for (int i = 0; i < item.length() && i < check.length(); i++) {
+            if (item.charAt(i) != '.' && item.charAt(i) != check.charAt(i)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
 
     private int determineShortestInstructions(Pattern line) {
         return determineShortestInstructions(line, "");
