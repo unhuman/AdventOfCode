@@ -6,6 +6,7 @@ import com.unhuman.adventofcode.aoc_framework.representation.GroupItem;
 import com.unhuman.adventofcode.aoc_framework.representation.ItemLine;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
 
@@ -46,55 +47,52 @@ public class Day4 extends InputParser {
         return instructions;
     }
 
-    private int determineShortestInstructions(Pattern line, String currentTest) {
+    private int determineShortestInstructions(Pattern line, List<String> currentTests) {
         int textLength = line.toString().length();
+        int currentLengths = currentTests.getFirst().length();
+        System.out.println("Processing array length of " + currentTests.size()
+                + " string size " + currentLengths + " compared to " + textLength);
         List<String> nextTests = new ArrayList<>();
-
 
         // be ready to match up part of our string
         String lineValue = line.toString();
-        String lineRepresentatation = line.toString().substring(0, currentTest.length() + 1);
+        String lineRepresentatation = line.toString().substring(0, currentLengths + 1);
         Pattern partTester = Pattern.compile(lineRepresentatation);
 
-        for (char character: CHARS) {
-            String newTest = currentTest + character;
-            String checkerString = "";
+        for (String currentTest : currentTests) {
+            for (char character : CHARS) {
+                String newTest = currentTest + character;
+                String checkerString = "";
 
-            // only process valid candidates
-            if (!canMatch(lineValue, newTest)) {
-                continue;
-            }
-
-            // Build up checkerstring to validate against the size of the target
-            boolean matched = true;
-            do {
-                checkerString += newTest;
-                if (!canMatch(lineValue, checkerString)) {
-                    matched = false;
-                    break;
+                // only process valid candidates
+                if (!canMatch(lineValue, newTest)) {
+                    continue;
                 }
-            } while (checkerString.length() < textLength);
-            if (matched) {
-                return newTest.length();
-            }
 
-            // otherwise, we need to continue to build on this test.
-            if (newTest.length() < textLength) {
-                // ensure that the line can start with this - otherwise skip it
-                if (partTester.matcher(newTest).matches()) {
-                    nextTests.add(newTest);
+                // Build up checkerstring to validate against the size of the target
+                boolean matched = true;
+                do {
+                    checkerString += newTest;
+                    if (!canMatch(lineValue, checkerString)) {
+                        matched = false;
+                        break;
+                    }
+                } while (checkerString.length() < textLength);
+                if (matched) {
+                    return newTest.length();
+                }
+
+                // otherwise, we need to continue to build on this test.
+                if (newTest.length() < textLength) {
+                    // ensure that the line can start with this - otherwise skip it
+                    if (partTester.matcher(newTest).matches()) {
+                        nextTests.add(newTest);
+                    }
                 }
             }
         }
 
-        int bestLen = Integer.MAX_VALUE;
-        for (String nextTest: nextTests) {
-            int nextTestLength = determineShortestInstructions(line, nextTest);
-            if (nextTestLength < bestLen) {
-                bestLen = nextTestLength;
-            }
-        }
-        return bestLen;
+        return determineShortestInstructions(line, nextTests);
     }
 
     private boolean canMatch(String item, String check) {
@@ -108,7 +106,7 @@ public class Day4 extends InputParser {
 
 
     private int determineShortestInstructions(Pattern line) {
-        return determineShortestInstructions(line, "");
+        return determineShortestInstructions(line, Collections.singletonList(""));
     }
 
     @Override
