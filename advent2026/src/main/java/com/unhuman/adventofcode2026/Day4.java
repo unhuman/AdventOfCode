@@ -7,7 +7,9 @@ import com.unhuman.adventofcode.aoc_framework.representation.ItemLine;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 public class Day4 extends InputParser {
@@ -110,17 +112,51 @@ public class Day4 extends InputParser {
         return determineShortestInstructions(line, Collections.singletonList(""));
     }
 
+    private boolean findCommonChars(List<String> parts) {
+        int partLen = parts.getFirst().length();
+
+        for (int i = 0; i < partLen; i++) {
+            Set<Character> matchCandidates = new HashSet<>();
+            for (String part: parts) {
+                if (part.length() <= i) {
+                    continue;
+                }
+                char check = part.charAt(i);
+                if (check != '?') {
+                    if (matchCandidates.isEmpty()) {
+                        matchCandidates.add(check);
+                    }
+
+                    if (!matchCandidates.contains(check)) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
     @Override
     public Object processInput2(ConfigGroup configGroup, ConfigGroup configGroup1) {
-        Long instructions = 0L;
         // easier to assume there's only one group
         GroupItem group0 = configGroup.getFirst();
         String bigLine = "";
         for (ItemLine line : group0) {
             bigLine += line.toString();
         }
-        instructions += determineShortestInstructions(bigLine.toString().replace('?', '.'));
 
-        return instructions;
+        for (int i = 1; i <= bigLine.length(); i++) {
+            int pieces = bigLine.length() / i + ((bigLine.length() % i > 0) ? 1 : 0);
+            List<String> parts = new ArrayList<>();
+            for (int j = 0; j < pieces; j++) {
+                parts.add(bigLine.substring(j * i, Math.min(j * i + i, bigLine.length())));
+            }
+
+            if (findCommonChars(parts)) {
+                return (long) i;
+            }
         }
+
+        throw new RuntimeException("Didn't find");
+    }
 }
