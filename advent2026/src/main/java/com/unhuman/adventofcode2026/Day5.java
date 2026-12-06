@@ -22,25 +22,45 @@ public class Day5 extends InputParser {
         super(filename, REGEX_1, REGEX_2);
     }
 
-    record Button(Long firstNum, String operator, Long secondNum) {
-        boolean isNumber() {
-            return firstNum != null && operator == null && secondNum == null;
+    class Button {
+        final Long firstNum;
+        final String operator;
+        final Long secondNum;
+        final boolean checkCalls;
+        final Set<Long> applications = new HashSet<>();
+        Button(Long firstNum, String operator, Long secondNum, boolean checkCalls) {
+            this.firstNum = firstNum;
+            this.operator = operator;
+            this.secondNum = secondNum;
+            this.checkCalls = checkCalls;
         }
 
         boolean isValid(long currentScore) {
-            // this is too aggressive.
-            if (operator == null) {
-                return true;
+            // Special case - stop functioning that won't actually do anything
+            if (operator != null && operator.equals("->") && !Long.toString(currentScore).contains(Long.toString(firstNum))) {
+                return false;
             }
+            return (!checkCalls || !applications.contains(currentScore));
 
-            if (operator.equals("->") && !Long.toString(currentScore).contains(Long.toString(firstNum))) {
-                return true;
-            }
-
-            return currentScore != 0;
+//            // this is too aggressive.
+//            if (operator == null) {
+//                return true;
+//            }
+//
+//            if (operator.equals("->") && !Long.toString(currentScore).contains(Long.toString(firstNum))) {
+//                return true;
+//            }
+//
+//            return currentScore != 0;
         }
 
+//        long flipperCount = 0;
+
         long press(long currentScore) {
+            if (checkCalls && applications.contains(currentScore)) {
+                return currentScore;
+            }
+            applications.add(currentScore);
             switch (operator) {
                 case null:
                     // always valid
@@ -50,8 +70,12 @@ public class Day5 extends InputParser {
                 case "/":
                     return currentScore / secondNum;
                 case "->":
-                    return Long.valueOf(
-                                Long.toString(currentScore)
+//                    System.out.println("Convert " + currentScore + " from " + firstNum + " to " + secondNum
+//                            + " result " + Long.toString(currentScore)
+//                            .replaceAll(Long.toString(firstNum), Long.toString(secondNum)));
+//                    flipperCount++;
+//                    System.out.println(flipperCount);
+                    return Long.valueOf(Long.toString(currentScore)
                                     .replaceAll(Long.toString(firstNum), Long.toString(secondNum)));
                 case "bksp":
                     return currentScore / 10;
@@ -80,7 +104,7 @@ public class Day5 extends InputParser {
                 Long firstNum = line.getLong(itemNum);
                 String operator = line.getString(itemNum + 1);
                 Long secondNum = line.getLong(itemNum + 2);
-                buttons.add(new Button(firstNum, operator, secondNum));
+                buttons.add(new Button(firstNum, operator, secondNum, false));
             }
         }
 
@@ -88,10 +112,11 @@ public class Day5 extends InputParser {
 
         for (Button button1: buttons) {
             long currentScore = 0L;
+
+            // track this button press
 //            if (!button1.isValid(currentScore)) {
 //                continue;
 //            }
-            // track this button press
             currentScore += button1.press(currentScore);
             // if there's no value - nothing to do with this
             if (currentScore == 0) {
@@ -102,10 +127,11 @@ public class Day5 extends InputParser {
             Long priorCurrentScore1 = currentScore;
             for (Button button2: buttons) {
                 currentScore = priorCurrentScore1;
-//                if (!button2.isValid(currentScore)) {
-//                    continue;
-//                }
+
                 // track this button press
+                if (!button2.isValid(currentScore)) {
+                    continue;
+                }
                 currentScore = button2.press(currentScore);
                 // if there's no value - nothing to do with this
                 if (currentScore == 0) {
@@ -118,8 +144,10 @@ public class Day5 extends InputParser {
                 for (Button button3: buttons) {
                     currentScore = priorCurrentScore2;
                     // track this button press
+                    if (!button3.isValid(currentScore)) {
+                        continue;
+                    }
                     currentScore = button3.press(currentScore);
-
                     // if there's no value - nothing to do with this
                     if (currentScore == 0) {
                         continue;
@@ -132,8 +160,55 @@ public class Day5 extends InputParser {
         return totals.stream().mapToLong(Long::longValue).sum();
     }
 
+    // 49208665 too high
+
     @Override
     public Object processInput2(ConfigGroup configGroup, ConfigGroup configGroup1) {
-        return 2L;
+        // easier to assume there's only one group
+        GroupItem group0 = configGroup.getFirst();
+        List<Button> buttons = new ArrayList<>();
+        for (ItemLine line : group0) {
+            for (int itemNum = 0; itemNum < line.size(); itemNum += 3) {
+                Long firstNum = line.getLong(itemNum);
+                String operator = line.getString(itemNum + 1);
+                Long secondNum = line.getLong(itemNum + 2);
+                buttons.add(new Button(firstNum, operator, secondNum, true));
+            }
+        }
+
+        Set<Long> totals = new HashSet<>();
+
+        processButtons(totals, buttons);
+
+        return totals.stream().mapToLong(Long::longValue).sum();
+    }
+
+    private static void processButtonsInternal(Set<Long> totals, List<Button> buttons, long startScore) {
+        for (Button button1: buttons) {
+            long currentScore = startScore;
+
+            // track this button press
+            if (!button1.isValid(currentScore)) {
+                continue;
+            }
+
+            long newScore = button1.press(currentScore);
+
+            if (totals.contains(newScore)) {
+                continue;
+            }
+            // if there's no value - nothing to do with this
+            if ((newScore == currentScore) || (newScore == 0L) || (newScore > 9999L)) {
+                continue;
+            }
+            currentScore = newScore;
+            totals.add(currentScore);
+
+            processButtonsInternal(totals, buttons, currentScore);
+        }
+    }
+
+    private void processButtons(Set<Long> totals, List<Button> buttons) {
+        processButtonsInternal(totals, buttons, 0L);
     }
 }
