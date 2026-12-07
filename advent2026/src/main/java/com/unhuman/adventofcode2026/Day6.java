@@ -129,6 +129,7 @@ public class Day6 extends InputParser {
                     return itemCheck;
                 }
             }
+            System.out.print("Confused item: " + item);
         }
         throw new RuntimeException("Invalid cell type " + cellType);
     }
@@ -167,6 +168,8 @@ public class Day6 extends InputParser {
         Integer current = start;
         // got to the "right" finding - first we just pick one of the 2 for just a direction to go.
         do {
+            System.out.println("Col: " + col + " Row: " + row + " value: "
+                    + current + " connections: " + graph.get(current));
             matrix.put(new Point(col++, row), current);
             if (determineCellType(graph, current).equals(CellType.CORNER)) {
                 if (++cornerCount == 4) {

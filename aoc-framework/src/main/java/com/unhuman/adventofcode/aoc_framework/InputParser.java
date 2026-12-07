@@ -217,7 +217,12 @@ public abstract class InputParser {
             return null;
         }
 
-        Pattern patternLineItem = Pattern.compile(regexLineItem, Pattern.MULTILINE | Pattern.DOTALL);
+        int flags = Pattern.MULTILINE | Pattern.DOTALL;
+        if (regexLineItem.endsWith("/i") || regexLineItem.endsWith("/I")) {
+            flags |= Pattern.CASE_INSENSITIVE;
+            regexLineItem = regexLineItem.substring(0, regexLineItem.length() - 2);
+        }
+        Pattern patternLineItem = Pattern.compile(regexLineItem, flags);
 
         // clear off any preceding blank lines
         while (true) {
