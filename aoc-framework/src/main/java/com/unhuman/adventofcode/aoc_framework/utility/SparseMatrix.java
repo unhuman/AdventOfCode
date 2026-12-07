@@ -136,6 +136,18 @@ public class SparseMatrix<T> {
         return bottomRight;
     }
 
+    public int getHeight() {
+        Point topLeft = getTopLeft();
+        Point bottomRight = getBottomRight();
+        return Math.max(topLeft.y, bottomRight.y) - Math.min(topLeft.y, bottomRight.y) + 1;
+    }
+
+    public int getWidth() {
+        Point topLeft = getTopLeft();
+        Point bottomRight = getBottomRight();
+        return Math.max(topLeft.x, bottomRight.x) - Math.min(topLeft.x, bottomRight.x) + 1;
+    }
+
     public Set<Point> getAllPopulatedPoints() {
         return Collections.unmodifiableSet(matrix.keySet());
     }

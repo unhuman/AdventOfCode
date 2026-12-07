@@ -35,6 +35,13 @@ public class Day6Test {
         {
             String data = DATA;
             InputParser day = getDay(data);
+
+//            SparseMatrix<Long> matrix = new SparseMatrix<>();
+//            matrix.put(new Point(11, 20), 1L);
+//            matrix.put(new Point(10, 22), 2L);
+//            matrix.put(new Point(12, 20), 3L);
+//            ((Day6) day).setMatrix(matrix);
+
             ConfigGroup[] groups = day.parseFiles();
             Assertions.assertEquals(0L, day.processInput2(groups[0], groups[1]));
         }
