@@ -20,7 +20,10 @@ public class ItemLine extends ArrayList<String> {
         return originalLine;
     }
 
-    public char getChar(int index) {
+    public Character getChar(int index) {
+        if (get(index) == null) {
+            return null;
+        }
         return get(index).charAt(0);
     }
 

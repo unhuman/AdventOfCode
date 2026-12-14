@@ -60,7 +60,7 @@ public class Day19Test {
     void testOptimization0a() {
         Pattern workflowPattern = Pattern.compile(regex1a);
         GroupItem items = new GroupItem();
-        ItemLine itemLine = new ItemLine();
+        ItemLine itemLine = new ItemLine("");
         itemLine.add("in");
         itemLine.add("s<1:A,");
         itemLine.add("R");
@@ -78,7 +78,7 @@ public class Day19Test {
     void testOptimization0b() {
         Pattern workflowPattern = Pattern.compile(regex1a);
         GroupItem items = new GroupItem();
-        ItemLine itemLine = new ItemLine();
+        ItemLine itemLine = new ItemLine("");
         itemLine.add("in");
         itemLine.add("s>4000:A,");
         itemLine.add("R");
@@ -96,7 +96,7 @@ public class Day19Test {
     void testOptimization1a() {
         Pattern workflowPattern = Pattern.compile(regex1a);
         GroupItem items = new GroupItem();
-        ItemLine itemLine = new ItemLine();
+        ItemLine itemLine = new ItemLine("");
         itemLine.add("in");
         itemLine.add("s<2:A,");
         itemLine.add("R");
@@ -114,7 +114,7 @@ public class Day19Test {
     void testOptimization1b() {
         Pattern workflowPattern = Pattern.compile(regex1a);
         GroupItem items = new GroupItem();
-        ItemLine itemLine = new ItemLine();
+        ItemLine itemLine = new ItemLine("");
         itemLine.add("in");
         itemLine.add("s>3999:A,");
         itemLine.add("R");

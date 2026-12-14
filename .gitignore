@@ -6,3 +6,4 @@ cache/*-day-*.txt
 **/*.orig
 .DS_Store
 **/.vscode/
+*/cache/

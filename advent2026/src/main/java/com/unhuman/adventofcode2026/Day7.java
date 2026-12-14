@@ -179,7 +179,7 @@ public class Day7 extends InputParser {
         } while (processed);
 
         // TODO: Find the giant X
-        System.out.println(matrix.toString());
+        System.out.println(matrix.toString(true));
 
         throw new RuntimeException("Time to find X");
     }

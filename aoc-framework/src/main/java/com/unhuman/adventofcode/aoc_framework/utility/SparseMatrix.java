@@ -250,8 +250,12 @@ public class SparseMatrix<T> {
 
     @Override
     public String toString() {
+        return toString(false);
+    }
+
+    public String toString(Boolean force) {
         // Safety
-        if (Math.abs(getTopLeft().x - getBottomRight().x) + Math.abs(getTopLeft().y - getBottomRight().y) > 100) {
+        if (!force && Math.abs(getTopLeft().x - getBottomRight().x) + Math.abs(getTopLeft().y - getBottomRight().y) > 100) {
             return "TOO BIG TO RENDER";
         }
 
@@ -270,7 +274,7 @@ public class SparseMatrix<T> {
         for (int y = startRow; (y >= startRow && y <= endRow) || (y <= startRow && y >= endRow); y += increment) {
             for (int x = startCol; x <= endCol; x++) {
                 T ch = matrix.get(new Point(x, y));
-                sb.append(ch != null ? ((ch instanceof Character) ? ch : '#') : '.');
+                sb.append(ch != null ? ((ch instanceof Character) ? ch : '#') : ' ');
             }
             sb.append("  " + y);
             sb.append('\n');
